@@ -15,15 +15,11 @@ class MainActivity : Activity() {
         window.decorView.systemUiVisibility =
             (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
              View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
-        setContentView(FarmView())
+        setContentView(FarmView(this))
     }
 }
 
-class FarmView : View(thisContext()) {
-    companion object {
-        private lateinit var ctx: android.content.Context
-        fun thisContext(): android.content.Context = ctx
-    }
+class FarmView(context: android.content.Context) : View(context) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private var seeds = 5
     private var carrots = 0
@@ -35,7 +31,6 @@ class FarmView : View(thisContext()) {
     private var playerY = 0.56f
     private var lastAction = "Добро пожаловать на ферму!"
 
-    init { ctx = context }
 
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
