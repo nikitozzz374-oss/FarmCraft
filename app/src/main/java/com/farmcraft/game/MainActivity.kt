@@ -60,7 +60,7 @@ class FarmView(context: android.content.Context) : View(context) {
         p.color = Color.WHITE; p.textSize = h*.035f
         c.drawText("FarmCraft  •  День $day", 24f, h*.08f, p)
         c.drawText("Семена: $seeds   Морковь: $carrots   Дерево: $wood   Камень: $stones", 24f, h*.14f, p)
-        c.textSize = h*.027f
+        p.textSize = h*.027f
         c.drawText(lastAction, 24f, h*.94f, p)
         button(c, w*.78f, h*.22f, w*.96f, h*.34f, "Посадить")
         button(c, w*.78f, h*.39f, w*.96f, h*.51f, "Собрать")
